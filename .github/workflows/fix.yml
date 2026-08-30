@@ -1,0 +1,55 @@
+name: Fix project structure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reorganize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create folders
+        run: mkdir -p app/analyzer components lib/analyzer types utils public
+
+      - name: Move files into correct locations
+        run: |
+          mv -v CodeEditor.tsx components/ || true
+          mv -v CodeStructurePanel.tsx components/ || true
+          mv -v DiffViewer.tsx components/ || true
+          mv -v FeatureCard.tsx components/ || true
+          mv -v Header.tsx components/ || true
+          mv -v ObfuscationScorePanel.tsx components/ || true
+          mv -v PatternScannerPanel.tsx components/ || true
+          mv -v ResultsPanel.tsx components/ || true
+          mv -v SimplificationPanel.tsx components/ || true
+          mv -v StringAnalyzerPanel.tsx components/ || true
+          mv -v ToastProvider.tsx components/ || true
+          mv -v Toolbar.tsx components/ || true
+          mv -v UrlScannerPanel.tsx components/ || true
+          mv -v index.ts lib/analyzer/ || true
+          mv -v codeStructure.ts lib/analyzer/ || true
+          mv -v obfuscationScore.ts lib/analyzer/ || true
+          mv -v patternScanner.ts lib/analyzer/ || true
+          mv -v simplifier.ts lib/analyzer/ || true
+          mv -v stringAnalyzer.ts lib/analyzer/ || true
+          mv -v tokenizer.ts lib/analyzer/ || true
+          mv -v urlScanner.ts lib/analyzer/ || true
+          mv -v analyzer.ts types/ || true
+          mv -v format.ts utils/ || true
+          mv -v sanitize.ts utils/ || true
+          mv -v favicon.svg public/ || true
+          mv -v globals.css app/ || true
+          mv -v layout.tsx app/ || true
+          mv -v page.tsx app/analyzer/page.tsx || true
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "fix: reorganize files into correct Next.js folder structure" || echo "nothing to commit"
+          git push
